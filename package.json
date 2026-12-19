@@ -10,10 +10,15 @@
   "license": "MIT",
   "scripts": {
     "changeset": "changeset",
-    "version": "changeset version"
+    "version": "changeset version",
+    "bench:run": "node bench/run.mjs",
+    "bench:render": "node bench/render.mjs",
+    "bench:gallery": "node bench/gallery.mjs",
+    "bench:report": "node bench/report.mjs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.30.0"
+    "@changesets/cli": "^2.30.0",
+    "playwright": "^1.63.0"
   }
 }
