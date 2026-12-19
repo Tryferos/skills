@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mascot</title>
+<style>
+  :root{--bg:#fff;--body:#6c5ce7;--shade:#5b4bd6;--shine:#a29bfe;--eye:#1b1340;--accent:#f5a623}
+  :root[data-theme=dark]{--bg:#111;--body:#7d6ff0;--shade:#6a5be0;--shine:#b5aefc;--eye:#120c2e}
+  html,body{margin:0;height:100%;background:var(--bg);display:grid;place-items:center}
+  svg{overflow:visible}
+  .eye{transition:transform 260ms cubic-bezier(.22,1,.36,1);transform-box:fill-box;transform-origin:center}
+  #emote{transition:opacity 200ms ease-out,transform 260ms cubic-bezier(.22,1,.36,1);opacity:0;transform:translateY(4px)}
+  [data-state=thinking] #emote{opacity:1;transform:none}
+  [data-state=thinking] .eye{transform:translate(4px,-4px)}
+  [data-state=happy] .eye{transform:scaleY(.35)}
+  [data-state=error] #eye-l{transform:rotate(20deg) scaleY(.6)}
+  [data-state=error] #eye-r{transform:rotate(-20deg) scaleY(.6)}
+  [data-state=talking] .eye{transform:scaleY(.85)}
+  @media (prefers-reduced-motion: reduce){.eye,#emote{transition:none}}
+</style></head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const size = +(q.get('size') || 160);
+document.documentElement.dataset.theme = q.get('theme') || 'light';
+const STATES = ['idle','thinking','talking','happy','error'];
+const TPL = '<svg id="m" viewBox="0 0 100 100" data-state="idle">  <g fill="var(--shade)"><path d="M24 34 L30 10 L44 28 Z"/><path d="M76 34 L70 10 L56 28 Z"/></g>  <ellipse cx="50" cy="56" rx="36" ry="32" fill="var(--body)"/>  <path d="M18 66 Q50 96 82 66 Q50 84 18 66 Z" fill="var(--shade)"/>  <path d="M28 40 Q34 30 46 28" stroke="var(--shine)" stroke-width="4" fill="none" stroke-linecap="round"/>  <g fill="var(--eye)">    <rect class="eye" id="eye-l" x="36" y="48" width="7" height="13" rx="3.5"/>    <rect class="eye" id="eye-r" x="57" y="48" width="7" height="13" rx="3.5"/>  </g>  <text id="emote" x="84" y="22" font-family="system-ui" font-weight="800" font-size="20" fill="var(--accent)">?</text></svg>';
+let current = 'idle';
+function render(){
+  // re-mounts the whole mascot on every state change
+  document.getElementById('root').innerHTML = TPL.replace('data-state="idle"', 'data-state="'+current+'"').replace('<svg id="m"', '<svg id="m" width="'+size+'" height="'+size+'"');
+}
+render();
+window.mascot = { states: STATES, get state(){return current}, setState(s){ if(STATES.includes(s)){ current=s; render(); } } };
+</script></body></html>

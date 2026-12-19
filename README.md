@@ -11,12 +11,14 @@ npx skills add Tryferos/skills
 To install a specific skill:
 
 ```bash
-npx skills add Tryferos/skills --skill mascots
+npx skills add Tryferos/skills --skill design-mascot --skill animate-mascot
 ```
 
 ## Available Skills
 
-- [`mascots`](./skills/mascots/SKILL.md) — Design, build, animate, export, and polish product mascots (SVG characters, chat avatars, brand companions, Rive-ready vector exports, mood state machines, and cartoon emotes).
+- [`design-mascot`](./skills/design-mascot/SKILL.md) — Design product mascots as editable SVG, from 24px chat avatars to 600px heroes: subject, silhouette and head-top, proportions, face, detail budget, color, layers.
+- [`animate-mascot`](./skills/animate-mascot/SKILL.md) — Animate an existing mascot: idle life, product states, emotes, celebrations, the state machine, and reduced motion.
+- [`mascots`](./skills/mascots/SKILL.md) — Routes mascot requests to `design-mascot` or `animate-mascot`.
 
 ## Versioning and Releases
 
